@@ -1,0 +1,122 @@
+{
+  "info": {
+    "name": "Flask Firestore Product API",
+    "description": "CRUD API for managing products using Flask and Firebase Firestore.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5050"
+    },
+    {
+      "key": "product_id",
+      "value": "REPLACE_WITH_PRODUCT_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Wireless Mouse\",\n  \"sku\": \"WM-2026-01\",\n  \"category\": \"Electronics\",\n  \"price\": 799.00,\n  \"stock_quantity\": 50\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": ["{{base_url}}"],
+          "path": ["products"]
+        }
+      }
+    },
+    {
+      "name": "Get All Products (with pagination)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/products?page_size=10",
+          "host": ["{{base_url}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "page_size", "value": "10" },
+            { "key": "start_after", "value": "", "disabled": true },
+            { "key": "sku", "value": "", "disabled": true },
+            { "key": "category", "value": "", "disabled": true }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Product by SKU",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/products?sku=WM-2026-01",
+          "host": ["{{base_url}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "sku", "value": "WM-2026-01" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Products by Category",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/products?category=Electronics",
+          "host": ["{{base_url}}"],
+          "path": ["products"],
+          "query": [
+            { "key": "category", "value": "Electronics" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Product by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["products", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 749.00,\n  \"stock_quantity\": 45\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["products", "{{product_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["products", "{{product_id}}"]
+        }
+      }
+    }
+  ]
+}
